@@ -1,0 +1,644 @@
++<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финатлон Клуб - Цифровая экосистема</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #4dabf7;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://via.placeholder.com/1920x600') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #4dabf7;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #339af0;
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            color: #4dabf7;
+            margin-bottom: 20px;
+        }
+        
+        /* Ecosystem */
+        .ecosystem {
+            background: #f1f3f9;
+        }
+        
+        .ecosystem-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .ecosystem-item {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .ecosystem-item i {
+            font-size: 3rem;
+            color: #4dabf7;
+            margin-bottom: 20px;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #4dabf7;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Partners */
+        .partners {
+            background: #f1f3f9;
+        }
+        
+        .partner-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .partner-logo {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 150px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2a5298;
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Финатлон Клуб</div>
+                <ul class="nav-links">
+                    <li><a href="#about">О проекте</a></li>
+                    <li><a href="#ecosystem">Экосистема</a></li>
+                    <li><a href="#membership">Членство</a></li>
+                    <li><a href="#communication">Коммуникации</a></li>
+                    <li><a href="#partners">Партнеры</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Цифровая экосистема Финатлон Клуба</h1>
+                <p>Создаем современную платформу для развития финансовой грамотности, партнерских связей и профессионального роста</p>
+                <a href="#about" class="btn">Узнать больше</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>О проекте</h2>
+                <p>Финатлон Клуб - это сообщество профессионалов и энтузиастов финансового рынка, объединенных целью развития финансовой грамотности в России</p>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Миссия</h3>
+                    <p>Создание устойчивой экосистемы для развития финансовой грамотности, профессионального роста участников и формирования партнерской сети в финансовой сфере.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Цель</h3>
+                    <p>Стать ведущей платформой в России для обмена знаниями, развития карьеры и установления деловых контактов в области финансов и инвестиций.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Ценности</h3>
+                    <p>Профессионализм, инновации, сотрудничество, открытость и стремление к постоянному развитию финансового образования в стране.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem Section -->
+    <section id="ecosystem" class="ecosystem">
+        <div class="container">
+            <div class="section-title">
+                <h2>Цифровая экосистема</h2>
+                <p>Комплексная платформа, объединяющая все аспекты деятельности Финатлон Клуба</p>
+            </div>
+            <div class="ecosystem-items">
+                <div class="ecosystem-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Сообщество</h3>
+                    <p>Единое цифровое пространство для участников клуба</p>
+                </div>
+                <div class="ecosystem-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Образование</h3>
+                    <p>Онлайн-курсы, вебинары и образовательные материалы</p>
+                </div>
+                <div class="ecosystem-item">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Партнерства</h3>
+                    <p>Платформа для установления деловых контактов</p>
+                </div>
+                <div class="ecosystem-item">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>Коммуникации</h3>
+                    <p>Каналы для публичных коммуникаций и новостей</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Section -->
+    <section id="membership" class="membership">
+        <div class="container">
+            <div class="section-title">
+                <h2>Программа развития членства</h2>
+                <p>Многоуровневая система участия с различными привилегиями и возможностями</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Участник</h3>
+                        <p>Базовый уровень членства с доступом к основным материалам и мероприятиям</p>
+                        <ul>
+                            <li>Доступ к онлайн-ресурсам</li>
+                            <li>Участие в открытых мероприятиях</li>
+                            <li>Подписка на новости</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Активный участник</h3>
+                        <p>Расширенные возможности для вовлеченных членов клуба</p>
+                        <ul>
+                            <li>Участие в закрытых мероприятиях</li>
+                            <li>Доступ к базе знаний</li>
+                            <li>Менторская поддержка</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Эксперт</h3>
+                        <p>Привилегированный статус для признанных специалистов</p>
+                        <ul>
+                            <li>Выступление на мероприятиях</li>
+                            <li>Участие в экспертных советах</li>
+                            <li>Доступ к премиум-контенту</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Партнер</h3>
+                        <p>Высший уровень участия с максимальными возможностями</p>
+                        <ul>
+                            <li>Стратегическое партнерство</li>
+                            <li>Участие в управлении клубом</li>
+                            <li>Эксклюзивные networking-возможности</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Communication Section -->
+    <section id="communication" class="communication">
+        <div class="container">
+            <div class="section-title">
+                <h2>Публичные коммуникации</h2>
+                <p>Многоканальная система взаимодействия с участниками и внешней аудиторией</p>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Официальный сайт</h3>
+                    <p>Центральный информационный ресурс с актуальными новостями, мероприятиями и материалами</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3>telegram</h3>
+                    <p>Оперативное информирование, анонсы мероприятий и эксклюзивный контент для участников</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h3>Сообщество VK</h3>
+                    <p>Новости, образовательная информация, записи всех вебинаров</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section id="partners" class="partners">
+        <div class="container">
+            <div class="section-title">
+                <h2>Партнерские связи</h2>
+                <p>Стратегическое сотрудничество с ведущими организациями финансового сектора</p>
+            </div>
+            <div class="partner-logos">
+                <div class="partner-logo">
+                    <i class="fas fa-university fa-3x"></i>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-chart-pie fa-3x"></i>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-piggy-bank fa-3x"></i>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-hand-holding-usd fa-3x"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Контакты</h2>
+                <p>Свяжитесь с нами для получения дополнительной информации</p>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>info@finatlon-club.ru</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Телефон</h3>
+                    <p> 8(495)369-04-02</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Адрес</h3>
+                    <p>г. Москва, вн. тер. г. муниципальный округ Марьина Роща, ул. Сущёвский Вал, д. 16, стр. 4</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Финатлон Клуб</h3>
+                    <p>Сообщество профессионалов финансового рынка, объединенных целью развития финансовой грамотности в России.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <ul>
+                        <li><a href="#about">О проекте</a></li>
+                        <li><a href="#ecosystem">Экосистема</a></li>
+                        <li><a href="#membership">Членство</a></li>
+                        <li><a href="#communication">Коммуникации</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@finatlon-club.ru</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, вн. тер. г. муниципальный округ Марьина Роща, ул. Сущёвский Вал, д. 16, стр. 4</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Финатлон Клуб. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe cards and timeline items
+        document.querySelectorAll('.card, .timeline-item, .ecosystem-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
